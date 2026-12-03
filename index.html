@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore a community map of quiet places in La Paz and Cochabamba to read, study, or take a break." />
+    <meta name="theme-color" content="#f8f9f4" />
+    <title>Quiet Refuges</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#inicio">Skip to content</a>
+    <header class="site-header home-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Quiet Refuges
+        </a>
+        <button class="button outline menu-toggle" type="button" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden>
+          <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
+        <nav id="main-nav" aria-label="Main navigation">
+          <a href="#proyecto">About</a>
+          <a href="#como-funciona">How it works</a>
+          <a href="#explorar">Explore</a>
+          <a href="#preguntas">FAQ</a>
+          <a class="button outline" href="%BASE_URL%account/">My account</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio" tabindex="-1">
+      <section class="hero" aria-labelledby="bienvenida">
+        <img class="hero-image" src="/images/parque-andino.jpg" width="1536" height="1024" alt="" fetchpriority="high" />
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow">Welcome to Quiet Refuges</p>
+            <h1 id="bienvenida">Find a <em>quiet place</em> in the city</h1>
+            <p class="hero-description">A community map of places to read, study, or take a break from everyday noise in La Paz and Cochabamba.</p>
+            <div class="hero-actions">
+              <a class="button hero-button" href="#explorar">Explore the map <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="hero-discover" href="#proyecto">About the project <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="container project" id="proyecto" aria-labelledby="proyecto-titulo" tabindex="-1">
+        <div class="project-grid">
+          <div class="project-intro" data-reveal>
+            <p class="eyebrow">The project · Bolivia</p>
+            <h2 id="proyecto-titulo">Where can you find a quiet moment in the city?</h2>
+            <p>A park bench, a library reading room, or a table in a café can give you somewhere to focus or pause. Before you go, it helps to know where the place is and what other visitors heard there.</p>
+            <p>Quiet Refuges brings those observations together on a public map. The project pairs locations in La Paz and Cochabamba with noise readings and comments shared during visits.</p>
+          </div>
+          <div class="project-details" data-reveal>
+            <h3>Places you can explore</h3>
+            <dl class="place-types">
+              <div><dt>Libraries</dt><dd>Reading rooms and study spaces</dd></div>
+              <div><dt>Cafés</dt><dd>Indoor or outdoor seating for a break</dd></div>
+              <div><dt>Parks</dt><dd>Paths, benches, and green spaces</dd></div>
+              <div><dt>Public squares</dt><dd>Open spaces to sit and spend time</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="container guide" id="como-funciona" aria-labelledby="guia-titulo" tabindex="-1">
+        <h2 id="guia-titulo" data-reveal>How the map works</h2>
+        <ul class="guide-steps" role="list">
+          <li data-reveal>
+            <h3>Find a place</h3>
+            <p>Search by name or address, filter by category or noise level, or sort by the quietest readings.</p>
+          </li>
+          <li data-reveal>
+            <h3>Check the reports</h3>
+            <p>Select a marker or a result to find the place. Open its details to read the address and recent visitor reports.</p>
+          </li>
+          <li data-reveal>
+            <h3>Share an observation</h3>
+            <p>Sign in to add a spot to the map or report a dBA reading after a visit. You can include a short comment about what you heard.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="explore" id="explorar" aria-labelledby="lugares-titulo" tabindex="-1">
+        <div class="container">
+          <div class="explore-heading" data-reveal>
+            <div>
+              <h2 id="lugares-titulo">Explore places</h2>
+              <p>Select a marker or use the filters to find a place.</p>
+            </div>
+            <div class="explore-actions">
+              <a class="button outline mobile-filters" href="#filtros-titulo">Filters</a>
+              <button class="button outline" id="buscar-cochabamba" type="button" disabled>Find Cochabamba places</button>
+              <button class="button primary" id="agregar-lugar" type="button" disabled>Add a place</button>
+            </div>
+          </div>
+          <p id="estado-aporte" class="status" role="status"></p>
+          <div class="map-pick" id="seleccion-mapa" hidden>
+            <p>Select the place's location on the map.</p>
+            <button class="button outline" id="usar-centro" type="button">Use map center</button>
+            <button class="button outline" id="cancelar-ubicacion" type="button">Cancel</button>
+          </div>
+          <div class="explore-grid">
+            <div data-reveal>
+              <div class="map-frame">
+                <div id="mapa-lugares" class="places-map" role="region" aria-label="Map of quiet places" tabindex="-1"></div>
+                <p id="estado-mapa" class="map-status" role="status" hidden></p>
+              </div>
+              <ul class="map-legend" aria-label="Noise levels based on reported or initial values">
+                <li><span class="noise-dot bajo" aria-hidden="true"></span>Low · Below 50 dBA</li>
+                <li><span class="noise-dot medio" aria-hidden="true"></span>Moderate · 50 to below 65 dBA</li>
+                <li><span class="noise-dot alto" aria-hidden="true"></span>High · 65 dBA and above</li>
+              </ul>
+              <p class="field-hint address-credit">Address data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+            </div>
+            <aside class="explore-sidebar" aria-labelledby="filtros-titulo" data-reveal>
+              <div class="filter-heading">
+                <h3 id="filtros-titulo" tabindex="-1">Filter places</h3>
+                <button class="text-button" id="limpiar-filtros" type="button" aria-label="Reset filters" disabled>Reset</button>
+              </div>
+              <div class="filters">
+                <label for="buscar-lugar">Search by name or address</label>
+                <input id="buscar-lugar" type="search" placeholder="e.g. Library" autocomplete="off" disabled />
+                <label for="filtrar-categoria">Category</label>
+                <select id="filtrar-categoria" disabled>
+                  <option value="">All categories</option>
+                  <option value="biblioteca">Libraries</option>
+                  <option value="cafeteria">Cafés</option>
+                  <option value="parque">Parks</option>
+                  <option value="plaza">Public squares</option>
+                </select>
+                <label for="filtrar-ruido">Noise level</label>
+                <select id="filtrar-ruido" disabled>
+                  <option value="">All noise levels</option>
+                  <option value="bajo">Low</option>
+                  <option value="medio">Moderate</option>
+                  <option value="alto">High</option>
+                </select>
+                <label for="ordenar-lugares">Sort by</label>
+                <select id="ordenar-lugares" disabled>
+                  <option value="nombre">Name (A–Z)</option>
+                  <option value="ascendente">Quietest first</option>
+                  <option value="descendente">Loudest first</option>
+                </select>
+                <label class="check-field" id="filtro-favoritos" hidden>
+                  <input id="solo-favoritos" type="checkbox" disabled /> Saved places only
+                </label>
+              </div>
+              <div class="filter-results">
+                <p id="estado-lugares" class="status" role="status"></p>
+                <ul id="lista-lugares" class="place-list" aria-label="Matching places" hidden></ul>
+              </div>
+              <a class="button outline mobile-filters return-to-map" href="#mapa-lugares">Back to map <span aria-hidden="true">↑</span></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="container faq" id="preguntas" aria-labelledby="preguntas-titulo" tabindex="-1">
+        <div class="faq-intro" data-reveal>
+          <p class="eyebrow">Frequently asked questions</p>
+          <h2 id="preguntas-titulo">What the readings mean</h2>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details open>
+            <summary>What does dBA measure?</summary>
+            <p>dBA means A-weighted decibels. The A-weighting adjusts the reading to reflect how sensitive human hearing is to different frequencies. A lower reading indicates a quieter measurement.</p>
+          </details>
+          <details>
+            <summary>What does the number on a marker represent?</summary>
+            <p>The map shows the average of up to ten recent noise reports for each place. A place without reports displays 39 dBA as an initial value. Check the report count in the place details to see whether visitors have measured it.</p>
+          </details>
+          <details>
+            <summary>Can the same place have different readings?</summary>
+            <p>Yes. Traffic, events, and the time of day can change what you hear. The date and any visitor comments give context, such as whether a reading was taken near traffic or in a busy room.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <div class="site-footer">
+        <a class="wordmark" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+        <a class="back-to-top" href="#inicio">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <details class="photo-credits" hidden>
+        <summary>Photo credits</summary>
+        <ul id="creditos-fotos"></ul>
+        <p>Photos resized and cropped for display.</p>
+      </details>
+    </footer>
+
+    <dialog id="dialogo-cuenta" aria-labelledby="cuenta-titulo">
+      <div class="dialog-heading">
+        <h2 id="cuenta-titulo">Your account</h2>
+        <form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form>
+      </div>
+      <p id="estado-cuenta" class="status" role="status"></p>
+      <form id="formulario-cuenta" hidden>
+        <fieldset id="campos-registro" class="registration-fields" hidden disabled>
+          <legend class="sr-only">Personal details</legend>
+          <label for="registro-nombre">First name</label>
+          <input id="registro-nombre" name="nombre" autocomplete="given-name" maxlength="60" required />
+          <label for="registro-apellido">Last name</label>
+          <input id="registro-apellido" name="apellido" autocomplete="family-name" maxlength="60" required />
+          <label for="registro-nacimiento">Date of birth</label>
+          <input id="registro-nacimiento" name="nacimiento" type="date" autocomplete="bday" required />
+          <label for="registro-departamento">Department</label>
+          <select id="registro-departamento" name="departamento" autocomplete="address-level1" required>
+            <option value="">Select a department</option>
+          </select>
+        </fieldset>
+        <label for="correo">Email address</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required />
+        <label for="contrasena">Password</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required />
+        <p class="field-hint" id="registro-contrasena-ayuda" hidden>Use at least 8 characters.</p>
+        <button type="submit" class="button primary" id="accion-cuenta">Sign in</button>
+        <button type="button" class="button outline" id="cambiar-modo">Create account</button>
+      </form>
+      <form id="formulario-codigo" hidden>
+        <p class="field-hint">Enter the full verification code sent to <strong id="correo-verificacion"></strong>. If your email contains a confirmation link, you can open it instead.</p>
+        <label for="codigo-email">Verification code</label>
+        <input id="codigo-email" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" title="Enter 6 to 10 digits" required />
+        <button class="button primary" type="submit">Verify email</button>
+        <button class="button outline" id="reenviar-codigo" type="button">Resend code</button>
+        <button class="button outline" id="cancelar-codigo" type="button">Back to sign in</button>
+      </form>
+      <div id="cuenta-activa" hidden>
+        <p id="correo-activo"></p>
+        <a class="button outline" href="%BASE_URL%account/">View profile</a>
+        <button type="button" class="button outline" id="cerrar-sesion">Sign out</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-lugar" class="contribution-dialog" aria-labelledby="detalle-nombre">
+      <div class="dialog-heading">
+        <h2 id="detalle-nombre">Place details</h2>
+        <form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form>
+      </div>
+      <p id="detalle-resumen" class="status"></p>
+      <img id="detalle-foto" class="place-photo" alt="" hidden />
+      <div class="place-address">
+        <strong>Address</strong>
+        <p id="detalle-direccion" role="status"></p>
+      </div>
+      <dl id="detalle-datos" class="place-data"></dl>
+      <div id="detalle-acciones" class="action-row"></div>
+      <p id="estado-favorito" class="status" role="status"></p>
+      <h3 class="reports-heading">Noise reports</h3>
+      <p id="estado-detalle" class="status" role="status"></p>
+      <ul id="detalle-reportes" class="report-list" aria-label="Recent reports"></ul>
+      <button class="button outline" id="mas-reportes" type="button" hidden>Show more reports</button>
+    </dialog>
+
+    <dialog id="editar-lugar" class="contribution-dialog" aria-labelledby="form-lugar-titulo">
+      <div class="dialog-heading">
+        <h2 id="form-lugar-titulo">Add a place</h2>
+        <form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form>
+      </div>
+      <form id="form-lugar" class="contribution-form">
+        <label for="lugar-nombre">Name</label>
+        <input id="lugar-nombre" name="nombre" maxlength="120" required />
+        <label for="lugar-categoria">Category</label>
+        <select id="lugar-categoria" name="categoria" required>
+          <option value="">Select a category</option>
+          <option value="biblioteca">Library</option>
+          <option value="cafeteria">Café</option>
+          <option value="parque">Park</option>
+          <option value="plaza">Public square</option>
+        </select>
+        <div class="contribution-field place-address">
+          <strong>Approximate address</strong>
+          <p id="form-lugar-direccion" role="status"></p>
+        </div>
+        <div id="campo-lugar-horario" class="contribution-field" hidden>
+          <label for="lugar-horario">Opening hours</label>
+          <input id="lugar-horario" name="horario" maxlength="240" placeholder="e.g. Mon–Fri, 9 AM–6 PM" />
+        </div>
+        <label for="lugar-descripcion">Description</label>
+        <textarea id="lugar-descripcion" name="descripcion" maxlength="1200" rows="3"></textarea>
+        <label for="lugar-foto">Photo <span class="field-hint">(optional)</span></label>
+        <input id="lugar-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ayuda-foto" />
+        <p id="ayuda-foto" class="field-hint">JPG, PNG, or WebP up to 5 MB. The photo will be public.</p>
+        <label id="opcion-quitar-foto" class="check-field" hidden><input type="checkbox" name="quitarFoto" /> Remove the current photo</label>
+        <p id="estado-form-lugar" class="status" role="status"></p>
+        <button class="button primary" type="submit">Save place</button>
+      </form>
+    </dialog>
+
+    <dialog id="editar-reporte" class="contribution-dialog" aria-labelledby="form-reporte-titulo">
+      <div class="dialog-heading">
+        <h2 id="form-reporte-titulo">Add a noise report</h2>
+        <form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form>
+      </div>
+      <p id="reporte-lugar-nombre" class="status"></p>
+      <form id="form-reporte" class="contribution-form">
+        <label for="reporte-comentario">Comment</label>
+        <textarea id="reporte-comentario" name="comentario" rows="3" maxlength="1000"></textarea>
+        <label for="reporte-decibeles">Noise level (dBA)</label>
+        <input id="reporte-decibeles" name="decibeles_dba" type="number" min="0" max="200" step="0.01" inputmode="decimal" required />
+        <p id="estado-form-reporte" class="status" role="status"></p>
+        <button class="button primary" type="submit">Save report</button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

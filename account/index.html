@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9f4" />
+    <title>My account · Quiet Refuges</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#perfil">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+        <a class="button outline" href="%BASE_URL%#explorar">Explore the map</a>
+      </div>
+    </header>
+
+    <main id="perfil" class="container account-page" tabindex="-1">
+      <div class="account-heading" id="encabezado-cuenta">
+        <h1>My account</h1>
+        <p id="estado-cuenta" class="status" role="status">Checking your session…</p>
+      </div>
+
+      <section class="auth-shell" aria-labelledby="acceso-titulo" id="acceso-cuenta" hidden>
+        <section class="account-carousel" aria-label="Photos of places to explore" aria-roledescription="carousel">
+          <div class="account-carousel-slides" id="carrusel-escenas"></div>
+          <div class="account-carousel-controls">
+            <button type="button" id="foto-anterior" aria-label="Previous photo" aria-controls="carrusel-escenas">←</button>
+            <button type="button" id="foto-siguiente" aria-label="Next photo" aria-controls="carrusel-escenas">→</button>
+          </div>
+          <p class="sr-only" id="estado-carrusel" role="status"></p>
+        </section>
+        <div class="sign-in-card">
+          <h1 id="acceso-titulo">Sign in to your profile</h1>
+          <p class="auth-intro" id="acceso-instruccion">Manage your profile and revisit the places you’ve reported.</p>
+          <div id="estado-acceso"></div>
+          <form id="formulario-cuenta" hidden>
+            <fieldset id="campos-registro" class="registration-fields" hidden disabled>
+              <legend class="sr-only">Personal details</legend>
+              <div>
+                <label for="registro-nombre">First name</label>
+                <input id="registro-nombre" name="nombre" autocomplete="given-name" maxlength="60" required />
+              </div>
+              <div>
+                <label for="registro-apellido">Last name</label>
+                <input id="registro-apellido" name="apellido" autocomplete="family-name" maxlength="60" required />
+              </div>
+              <div>
+                <label for="registro-nacimiento">Date of birth</label>
+                <input id="registro-nacimiento" name="nacimiento" type="date" autocomplete="bday" required />
+              </div>
+              <div>
+                <label for="registro-departamento">Department</label>
+                <select id="registro-departamento" name="departamento" autocomplete="address-level1" required>
+                  <option value="">Select a department</option>
+                </select>
+              </div>
+            </fieldset>
+            <label for="correo">Email address</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required />
+            <label for="contrasena">Password</label>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required />
+            <p class="field-hint" id="registro-contrasena-ayuda" hidden>Use at least 8 characters.</p>
+            <button type="submit" class="button primary" id="accion-cuenta">Sign in</button>
+            <button type="button" class="button outline" id="cambiar-modo">Create account</button>
+          </form>
+          <form id="formulario-codigo" hidden>
+            <p class="field-hint">Enter the full verification code sent to <strong id="correo-verificacion"></strong>. If your email contains a confirmation link, you can open it instead.</p>
+            <label for="codigo-email">Verification code</label>
+            <input id="codigo-email" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" title="Enter 6 to 10 digits" required />
+            <button class="button primary" type="submit">Verify email</button>
+            <button class="button outline" id="reenviar-codigo" type="button">Resend code</button>
+            <button class="button outline" id="cancelar-codigo" type="button">Back to sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="account-layout" id="cuenta-activa" hidden>
+        <section class="profile-card" aria-labelledby="profile-title">
+          <div class="profile-identity">
+            <div class="profile-avatar" aria-hidden="true">
+              <span id="perfil-iniciales"></span>
+              <img id="perfil-avatar" width="80" height="80" alt="" hidden />
+            </div>
+            <div>
+              <h2 id="profile-title">Your profile</h2>
+              <p id="correo-activo"></p>
+            </div>
+          </div>
+          <form id="formulario-perfil" class="contribution-form">
+            <label for="perfil-foto">Profile photo</label>
+            <input id="perfil-foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="perfil-foto-ayuda" />
+            <p id="perfil-foto-ayuda" class="field-hint">JPG, PNG, or WebP, up to 5 MB. Anyone with the image link can view your photo.</p>
+            <label for="perfil-nombre">Name</label>
+            <input id="perfil-nombre" autocomplete="name" maxlength="121" />
+            <label for="perfil-nacimiento">Date of birth</label>
+            <input id="perfil-nacimiento" type="date" autocomplete="bday" />
+            <p id="estado-perfil" class="status" role="status"></p>
+            <button class="button primary" type="submit">Save profile</button>
+          </form>
+          <button type="button" class="button outline" id="cerrar-sesion">Sign out</button>
+        </section>
+
+        <section class="account-activity" aria-labelledby="account-activity-title">
+          <h2 id="account-activity-title">My activity</h2>
+          <div class="activity-tabs" role="tablist" aria-labelledby="account-activity-title">
+            <button id="tab-reportes" type="button" role="tab" aria-selected="true" aria-controls="panel-reportes">My noise reports</button>
+            <button id="tab-guardados" type="button" role="tab" aria-selected="false" aria-controls="panel-guardados" tabindex="-1">Saved places</button>
+          </div>
+          <div id="panel-reportes" role="tabpanel" aria-labelledby="tab-reportes" tabindex="0">
+            <p id="estado-mis-reportes" class="status" role="status"></p>
+            <ul id="mis-reportes" class="activity-list" role="list"></ul>
+            <button id="mas-mis-reportes" class="button outline activity-more" type="button" hidden>Show more reports</button>
+          </div>
+          <div id="panel-guardados" role="tabpanel" aria-labelledby="tab-guardados" tabindex="0" hidden>
+            <p id="estado-mis-guardados" class="status" role="status"></p>
+            <ul id="mis-guardados" class="activity-list" role="list"></ul>
+            <button id="mas-mis-guardados" class="button outline activity-more" type="button" hidden>Show more places</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="container site-footer">
+      <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+      <a class="back-to-top" href="%BASE_URL%#proyecto">About the project</a>
+    </footer>
+    <template id="plantilla-actividad">
+      <li class="activity-card">
+        <div class="activity-card-map" hidden></div>
+        <div class="activity-card-body">
+          <div class="activity-card-heading">
+            <h3></h3>
+            <strong class="activity-card-reading" hidden></strong>
+          </div>
+          <p class="activity-card-location" hidden></p>
+          <p class="activity-card-category" hidden></p>
+          <time hidden></time>
+          <p class="activity-card-description" hidden></p>
+        </div>
+      </li>
+    </template>
+    <script type="module" src="/src/account.js"></script>
+  </body>
+</html>

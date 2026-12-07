@@ -1,5 +1,5 @@
 import { admiteHorario } from '../models/lugares.js';
-import { fotosCochabamba } from '../data/fotos-cochabamba.js';
+import { fotosCochabamba, horariosOficialesCochabamba } from '../data/fotos-cochabamba.js';
 import { mostrarEnlaceDireccion } from './enlace-mapa.js';
 
 const detalle = document.querySelector('#dialogo-lugar');
@@ -24,10 +24,14 @@ for (const foto of Object.values(fotosCochabamba)) {
   const fuente = document.createElement('a');
   fuente.href = foto.fuente;
   fuente.textContent = foto.titulo;
-  const licencia = document.createElement('a');
-  licencia.href = foto.urlLicencia;
-  licencia.textContent = foto.licencia;
-  item.append(fuente, ` — ${foto.autor} · `, licencia);
+  item.append(fuente, ` · ${foto.autor}`);
+  if (foto.urlLicencia) {
+    const licencia = document.createElement('a');
+    licencia.href = foto.urlLicencia;
+    licencia.textContent = foto.licencia;
+    item.append(' · ', licencia);
+  }
+  if (foto.optimizada) item.append(' · Resized for the web');
   creditosFotos.append(item);
 }
 creditosFotos.closest('details').hidden = !creditosFotos.childElementCount;
@@ -46,12 +50,19 @@ export const vistaDetalle = {
     const datos = document.querySelector('#detalle-datos');
     datos.replaceChildren();
     const horario = admiteHorario(lugar.categoria) ? lugar.horario : null;
+    const horarioOficial = horariosOficialesCochabamba[lugar.id];
     for (const [titulo, contenido] of [['Opening hours', horario], ['Description', lugar.descripcion]]) {
       if (!contenido) continue;
       const clave = document.createElement('dt');
       const valor = document.createElement('dd');
       clave.textContent = titulo;
       valor.textContent = contenido;
+      if (titulo === 'Opening hours' && horarioOficial?.horario === horario) {
+        const fuente = document.createElement('a');
+        fuente.href = horarioOficial.fuente;
+        fuente.textContent = 'Official hours';
+        valor.append(' · ', fuente);
+      }
       datos.append(clave, valor);
     }
     const controles = document.querySelector('#detalle-acciones');

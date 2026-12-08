@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9f4" />
+    <title>Reset password · Quiet Refuges</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+      </div>
+    </header>
+    <main class="container account-page">
+      <section class="profile-card recovery-card" aria-labelledby="recovery-title">
+        <h1 id="recovery-title">Reset password</h1>
+        <p id="recovery-status" class="status" role="status"></p>
+        <form class="contribution-form" id="formulario-recuperacion" hidden>
+          <p class="field-hint">Enter the email address you use to sign in.</p>
+          <label for="recuperar-correo">Email address</label>
+          <input id="recuperar-correo" name="correo" type="email" autocomplete="email" required />
+          <button class="button primary" type="submit">Send reset link</button>
+        </form>
+        <form class="contribution-form" id="formulario-reiniciar-contrasena" hidden>
+          <label for="recuperar-contrasena">New password</label>
+          <input id="recuperar-contrasena" name="nueva" type="password" autocomplete="new-password" aria-describedby="recovery-password-hint" required />
+          <p class="field-hint" id="recovery-password-hint">Use at least 8 characters.</p>
+          <label for="recuperar-confirmar">Confirm new password</label>
+          <input id="recuperar-confirmar" name="confirmar" type="password" autocomplete="new-password" required />
+          <button class="button primary" type="submit">Save new password</button>
+        </form>
+        <a class="button outline" href="%BASE_URL%account/">Back to My account</a>
+      </section>
+    </main>
+    <script type="module" src="/src/reset.js"></script>
+  </body>
+</html>

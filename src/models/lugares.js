@@ -10,20 +10,8 @@ const categorias = {
 const niveles = { bajo: 'Low noise', medio: 'Moderate noise', alto: 'High noise' };
 const decibelesIniciales = 39;
 const formato = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
-const nombresDeEjemplo = {
-  '00000000-0000-4000-8000-000000000001': ['Biblioteca de ejemplo', 'Sample Library'],
-  '00000000-0000-4000-8000-000000000002': ['Parque de ejemplo', 'Sample Park'],
-  '00000000-0000-4000-8000-000000000003': ['Plaza de ejemplo', 'Sample Square'],
-  '00000000-0000-4000-8000-000000000004': ['Cafetería de ejemplo', 'Sample Café'],
-};
-
 export function admiteHorario(categoria) {
   return categoria === 'biblioteca' || categoria === 'cafeteria';
-}
-
-export function nombreLugar(lugar) {
-  const ejemplo = nombresDeEjemplo[lugar.id];
-  return ejemplo?.[0] === lugar.nombre ? ejemplo[1] : lugar.nombre;
 }
 
 function consultaLugares(cliente, enlace = '') {
@@ -67,7 +55,6 @@ function resumirLugar(lugar) {
   const cantidad = lugar.reportes[0]?.count ?? 0;
   return {
     ...lugar,
-    nombre: nombreLugar(lugar),
     ruido,
     decibelesMostrados: db,
     ruidoResumen: `${etiquetaRuido} · ${formato.format(db)} dBA`,

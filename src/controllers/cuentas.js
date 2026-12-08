@@ -16,6 +16,9 @@ export function iniciarControladorCuentas(modelo, vista, alCambiarSesion) {
     vista.mostrarSesion(usuario);
     if (usuario && correoPendiente) volverAlAcceso();
     alCambiarSesion(usuario);
+    if (usuario && ['INITIAL_SESSION', 'SIGNED_IN', 'USER_UPDATED'].includes(evento)) {
+      queueMicrotask(() => redirigirAdministrador(usuario));
+    }
     if (evento === 'INITIAL_SESSION') {
       vista.mostrarEstado('');
     }
@@ -74,6 +77,17 @@ export function iniciarControladorCuentas(modelo, vista, alCambiarSesion) {
     correoPendiente = '';
     registro = false;
     vista.mostrarModo(false);
+  }
+
+  async function redirigirAdministrador(usuario) {
+    const destino = `${import.meta.env.BASE_URL}admin/`;
+    if (window.location.pathname === destino || window.location.pathname === destino.slice(0, -1)) return;
+    try {
+      const { data: esAdmin } = await modelo.comprobarAdministrador();
+      if (esAdmin) window.location.assign(destino);
+    } catch {
+      // Keep regular account access available if the role check cannot run.
+    }
   }
 
   async function ejecutar(operacion, mensajeDeExito, recuperarError) {

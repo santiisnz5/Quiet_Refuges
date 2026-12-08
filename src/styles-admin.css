@@ -1,0 +1,95 @@
+.admin-page { min-height: calc(100vh - 10rem); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.admin-heading { margin-bottom: 1.5rem; }
+.admin-heading h1 { font: 500 clamp(2.5rem, 5vw, 4.25rem)/1.08 var(--serif); }
+.admin-heading .eyebrow, .admin-dialog .eyebrow { color: var(--green); font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.admin-identity { margin-top: .45rem; color: var(--muted); }
+.admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.5rem; }
+.admin-stat { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: 1.05rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: #edf2e8; color: var(--muted); }
+.admin-stat strong { color: var(--green); font: 500 1.9rem var(--serif); }
+.admin-records { margin-top: 2.25rem; }
+.admin-tabs { display: flex; gap: .35rem; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.admin-tab { padding: .65rem 1rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: 650 .93rem var(--sans); white-space: nowrap; }
+.admin-tab:hover { background: #edf2e8; color: var(--green); }
+.admin-tab[aria-selected="true"] { border-color: var(--green); color: var(--green); }
+.admin-panel { padding-block: 1.5rem 2rem; }
+.admin-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
+.admin-toolbar h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.admin-toolbar p { margin-top: .3rem; color: var(--muted); }
+.admin-toolbar-actions { display: flex; align-items: end; gap: .55rem; }
+.admin-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.admin-toolbar-actions input { min-width: 14rem; margin: 0; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; background: #fffef9; }
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-table th, .admin-table td { padding: .85rem .9rem; border-bottom: 1px solid #e7e9de; vertical-align: top; }
+.admin-table th { background: #edf2e8; color: #435747; font-size: .77rem; font-weight: 700; letter-spacing: .025em; white-space: nowrap; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table td { max-width: 22rem; color: #28372c; font-size: .88rem; overflow-wrap: anywhere; }
+.admin-row-actions { display: flex; gap: .4rem; white-space: nowrap; }
+.admin-action { padding: .35rem .62rem; border: 1px solid #becfb9; border-radius: 99rem; background: #fffef9; color: var(--green); font: 650 .78rem var(--sans); }
+.admin-action:hover { background: #edf2e8; }
+.admin-action-delete { border-color: #dfc0bc; color: #8f3037; }
+.admin-empty { padding: 1.5rem; color: var(--muted); text-align: center; }
+.admin-dialog { width: min(100% - 2rem, 40rem); max-height: min(88svh, 56rem); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 1.2rem; background: #fffef9; color: var(--ink); box-shadow: 0 1rem 4rem #14271d42; }
+.admin-dialog::backdrop { background: #15261dcc; backdrop-filter: blur(3px); }
+.admin-dialog form { padding: clamp(1.15rem, 3vw, 2rem); }
+.admin-dialog-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1.25rem; }
+.admin-dialog-header h2 { font: 500 clamp(1.75rem, 4vw, 2.5rem)/1.1 var(--serif); }
+.admin-dialog-close { display: grid; place-items: center; flex: none; width: 2.55rem; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--green); font-size: 1.5rem; }
+.admin-form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.admin-field { min-width: 0; }
+.admin-field-wide { grid-column: 1 / -1; }
+.admin-field label { display: block; margin-bottom: .35rem; font-size: .86rem; font-weight: 650; }
+.admin-field input, .admin-field select, .admin-field textarea { width: 100%; margin: 0; }
+.admin-field textarea { min-height: 6.5rem; resize: vertical; }
+.admin-field-hint { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
+.admin-checkbox { display: flex; grid-column: 1 / -1; align-items: center; gap: .55rem; padding-block: .35rem; font-size: .9rem; }
+.admin-checkbox input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--green); }
+.admin-dialog-actions { display: flex; justify-content: end; gap: .55rem; margin-top: 1.15rem; }
+
+@media (max-width: 54rem) {
+  .admin-toolbar { align-items: stretch; flex-direction: column; }
+  .admin-toolbar-actions input { flex: 1; min-width: 0; }
+  .admin-table { min-width: 48rem; }
+}
+
+@media (max-width: 36rem) {
+  .admin-page { padding-block: 2rem; }
+  #admin-sign-out { padding-inline: .65rem; font-size: .82rem; }
+  .admin-stats { grid-template-columns: 1fr; gap: .55rem; }
+  .admin-stat { padding: .7rem .9rem; }
+  .admin-stat strong { font-size: 1.5rem; }
+  .admin-toolbar-actions { align-items: stretch; flex-direction: column; }
+  .admin-toolbar-actions input { min-height: 2.8rem; }
+  .admin-form-fields { grid-template-columns: minmax(0, 1fr); }
+  .admin-field-wide, .admin-checkbox { grid-column: auto; }
+}
+
+/* Refinements: depth and consistent accents */
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  padding: 1.15rem 1.3rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.admin-stat::before { position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--green), var(--accent)); content: ""; }
+.admin-stat strong { font-size: 2.3rem; line-height: 1; }
+.admin-tabs { gap: .25rem; width: fit-content; max-width: 100%; padding: .3rem; border: 1px solid var(--line); border-radius: 100vmax; background: var(--soft); }
+.admin-tab { border: 0; border-radius: 100vmax; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.admin-tab[aria-selected="true"] { background: var(--surface); box-shadow: var(--shadow-sm); }
+.admin-table-wrap { border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.admin-table th { position: sticky; top: 0; }
+.admin-table tbody tr { transition: background-color .15s ease; }
+.admin-table tbody tr:nth-child(even) { background: #fafcf6; }
+.admin-table tbody tr:hover { background: #f1f6ee; }
+.admin-action { transition: background-color .15s ease; }
+
+@media (max-width: 36rem) {
+  .admin-stat strong { font-size: 1.7rem; }
+}

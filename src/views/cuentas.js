@@ -13,6 +13,7 @@ const contrasena = document.querySelector('#contrasena');
 const ayudaContrasena = document.querySelector('#registro-contrasena-ayuda');
 const accion = document.querySelector('#accion-cuenta');
 const cambiarModo = document.querySelector('#cambiar-modo');
+const recuperar = formulario.querySelector('.forgot-password');
 const cerrar = document.querySelector('#cerrar-sesion');
 const cuentaActiva = document.querySelector('#cuenta-activa');
 const correoActivo = document.querySelector('#correo-activo');
@@ -105,6 +106,7 @@ export const vistaCuentas = {
     camposRegistro.hidden = !registro;
     camposRegistro.disabled = !registro;
     ayudaContrasena.hidden = !registro;
+    recuperar.hidden = registro;
     titulo.textContent = registro ? 'Create your account' : tituloInicial;
     if (instruccion) {
       instruccion.hidden = false;

@@ -107,7 +107,18 @@
 #formulario-perfil input[type="file"] { font-size: .875rem; }
 #formulario-perfil .field-hint { margin: 0 0 .45rem; }
 #formulario-perfil .status:not(:empty) { margin: .2rem 0; }
+.profile-remove-photo { justify-self: start; margin-bottom: .55rem; }
 .profile-card > .button { margin-top: 1.3rem; }
+.account-security { margin-top: 1.45rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.account-security h3 { margin-bottom: .5rem; font-size: 1.2rem; }
+.account-security details + details { margin-top: .3rem; }
+.account-security summary { padding: .4rem 0; font-weight: 700; cursor: pointer; }
+.account-security input { min-width: 0; width: 100%; }
+.account-security .field-hint { margin: 0; }
+.email-pending { padding: .7rem; margin-block: .65rem; border: 1px solid var(--line); border-radius: .65rem; overflow-wrap: anywhere; }
+.email-pending .button { margin-top: .5rem; }
+.recovery-card { margin-inline: auto; max-width: 32rem; }
+.recovery-card h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); }
 
 .account-activity h2 { font-size: clamp(1.85rem, 3.55vw, 2.75rem); }
 .activity-tabs {
@@ -157,6 +168,7 @@
 }
 .activity-card-location, .activity-card-category, .activity-card time { color: var(--muted); font-size: .85rem; }
 .activity-card-description { margin-top: .55rem; white-space: pre-wrap; }
+.activity-card-actions .button { min-height: 2.5rem; padding: .35rem .65rem; font-size: .84rem; }
 .activity-more { margin-top: 1rem; }
 
 @media (max-width: 58rem) {
@@ -184,4 +196,29 @@
   .sign-in-card { padding: 1.25rem; }
   .sign-in-card .registration-fields { grid-template-columns: minmax(0, 1fr); }
   .account-carousel-controls { inset: .65rem .65rem auto auto; }
+}
+
+/* Refinements: depth and consistent accents */
+.auth-shell { background: var(--surface); box-shadow: var(--shadow-lg); }
+.profile-card {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, var(--surface), #edf2e8);
+  box-shadow: var(--shadow-md);
+}
+.profile-avatar { box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px #c8d9c3, var(--shadow-sm); }
+.activity-tabs { gap: .25rem; padding: .3rem; border: 1px solid var(--line); border-radius: 100vmax; background: var(--soft); width: fit-content; max-width: 100%; }
+.activity-tabs button { transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.activity-tabs button[aria-selected="true"] { border-color: transparent; background: var(--surface); box-shadow: var(--shadow-sm); }
+.activity-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s var(--ease), box-shadow .25s ease, border-color .25s ease;
+}
+.activity-card:hover { transform: translateY(-2px); border-color: #c3d4bf; box-shadow: var(--shadow-md); }
+.activity-card-reading { background: color-mix(in srgb, var(--accent) 45%, white); color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-card, .activity-tabs button { transition: none; }
+  .activity-card:hover { transform: none; }
 }

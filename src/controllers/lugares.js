@@ -112,10 +112,21 @@ export function iniciarExplorador(cliente, abrirCuenta) {
   }
 
   refrescar().then((cargado) => {
-    if (cargado) vistaLugares.habilitarFiltros((criterios) => {
+    if (!cargado) return;
+    vistaLugares.habilitarFiltros((criterios) => {
       filtros = criterios;
       actualizarResultados();
     });
+    const consulta = new URLSearchParams(window.location.search);
+    const id = consulta.get('place');
+    if (!id) return;
+    if (!lugares.some((lugar) => lugar.id === id)) {
+      vistaLugares.mostrarEstado('This place is no longer available.', true);
+    } else if (consulta.get('view') === 'details') {
+      aportes.abrir(id);
+    } else {
+      void mapa.enfocar(id);
+    }
   });
   return {
     cambiarSesion(usuario) {

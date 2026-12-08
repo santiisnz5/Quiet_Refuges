@@ -29,6 +29,26 @@ export function crearModeloCuentas(cliente) {
       return cliente.auth.signInWithPassword({ email: correo, password: contrasena });
     },
 
+    leerUsuario() {
+      return cliente.auth.getUser();
+    },
+
+    cambiarCorreo(correo) {
+      return cliente.auth.updateUser({ email: correo }, { emailRedirectTo: redireccionCorreo });
+    },
+
+    solicitarRecuperacion(correo) {
+      return cliente.auth.resetPasswordForEmail(correo, { redirectTo: redireccionCorreo });
+    },
+
+    cambiarContrasena(nueva, actual) {
+      return cliente.auth.updateUser({ password: nueva, ...(actual && { current_password: actual }) });
+    },
+
+    comprobarAdministrador() {
+      return cliente.rpc('es_administrador');
+    },
+
     confirmarCorreo(correo, codigo) {
       return cliente.auth.verifyOtp({ email: correo, token: codigo, type: 'email' });
     },

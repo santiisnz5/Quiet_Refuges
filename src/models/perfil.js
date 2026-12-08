@@ -9,25 +9,43 @@ function rutaAvatar(usuario) {
 
 export function leerPerfil(cliente, usuario) {
   const datos = usuario.user_metadata;
+  const texto = (valor) => typeof valor === 'string' ? valor.trim() : '';
+  const nombreCompleto = texto(datos?.refuges_name);
+  let nombre = texto(datos?.refuges_given_name);
+  let apellido = texto(datos?.refuges_family_name);
+  if (nombreCompleto && nombreCompleto !== [nombre, apellido].filter(Boolean).join(' ')) {
+    const [primero, ...resto] = nombreCompleto.split(/\s+/);
+    nombre = primero;
+    apellido = resto.join(' ');
+  }
   return {
-    nombre: typeof datos?.refuges_name === 'string' ? datos.refuges_name : '',
-    nacimiento: typeof datos?.refuges_birth_date === 'string' ? datos.refuges_birth_date : '',
+    nombre,
+    apellido,
+    nacimiento: texto(datos?.refuges_birth_date),
+    departamento: texto(datos?.refuges_department),
     avatar: urlFoto(cliente, rutaAvatar(usuario)),
   };
 }
 
-export async function guardarPerfil(cliente, usuario, { nombre, nacimiento, foto }) {
+export async function guardarPerfil(cliente, usuario, { nombre, apellido, nacimiento, departamento, foto, quitarAvatar }) {
   validarFoto(foto);
-  const anterior = rutaAvatar(usuario);
-  const nueva = foto ? await subirFoto(cliente, `${usuario.id}/avatar`, foto) : '';
+  const { data: actual, error: errorUsuario } = await cliente.auth.getUser();
+  if (errorUsuario || actual?.user?.id !== usuario.id) {
+    throw new Error('Your session changed. Sign in again to save your profile.');
+  }
+  const anterior = rutaAvatar(actual.user);
+  const nueva = foto ? await subirFoto(cliente, `${usuario.id}/avatar`, foto) : null;
   const { data: sesion, error: errorSesion } = await cliente.auth.getSession();
   if (errorSesion || sesion.session?.user.id !== usuario.id) {
     throw new Error('Your session changed. Sign in again to save your profile.');
   }
   const { data, error } = await cliente.auth.updateUser({ data: {
-    refuges_name: nombre,
-    refuges_birth_date: nacimiento || null,
-    ...(nueva && { refuges_avatar: nueva }),
+    refuges_given_name: nombre,
+    refuges_family_name: apellido,
+    refuges_name: `${nombre} ${apellido}`,
+    refuges_birth_date: nacimiento,
+    refuges_department: departamento,
+    ...((nueva || quitarAvatar) && { refuges_avatar: nueva }),
   } });
 
   if (error || !data?.user) {
@@ -36,6 +54,6 @@ export async function guardarPerfil(cliente, usuario, { nombre, nacimiento, foto
     }
     throw new Error('Could not save your profile. Try again.');
   }
-  if (nueva && anterior) void quitarFoto(cliente, anterior).catch(() => {});
+  if ((nueva || quitarAvatar) && anterior) void quitarFoto(cliente, anterior).catch(() => {});
   return data.user;
 }

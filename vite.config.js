@@ -6,6 +6,8 @@ export default defineConfig({
       input: {
         home: 'index.html',
         account: 'account/index.html',
+        reset: 'account/reset/index.html',
+        admin: 'admin/index.html',
       },
     },
   },

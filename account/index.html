@@ -11,11 +11,27 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
-        <a class="button outline" href="%BASE_URL%#explorar">Explore the map</a>
+        <button class="button outline menu-toggle" type="button" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden>
+          <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
+        <nav id="main-nav" aria-label="Main navigation">
+          <a href="%BASE_URL%#proyecto">About</a>
+          <a href="%BASE_URL%#como-funciona">How it works</a>
+          <a href="%BASE_URL%#explorar">Explore</a>
+          <a href="%BASE_URL%#preguntas">FAQ</a>
+          <a class="button outline nav-account" href="%BASE_URL%account/" aria-current="page" data-account-link><span class="nav-account-dot" aria-hidden="true"></span><span data-account-label>My account</span></a>
+        </nav>
       </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
     </header>
 
     <main id="perfil" class="container account-page" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="%BASE_URL%">Home</a></li>
+          <li><a href="%BASE_URL%account/" aria-current="page">My account</a></li>
+        </ol>
+      </nav>
       <div class="account-heading" id="encabezado-cuenta">
         <h1>My account</h1>
         <p id="estado-cuenta" class="status" role="status">Checking your session…</p>
@@ -62,6 +78,7 @@
             <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required />
             <p class="field-hint" id="registro-contrasena-ayuda" hidden>Use at least 8 characters.</p>
             <button type="submit" class="button primary" id="accion-cuenta">Sign in</button>
+            <a class="forgot-password" href="%BASE_URL%account/reset/">Forgot password?</a>
             <button type="button" class="button outline" id="cambiar-modo">Create account</button>
           </form>
           <form id="formulario-codigo" hidden>
@@ -91,13 +108,51 @@
             <label for="perfil-foto">Profile photo</label>
             <input id="perfil-foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="perfil-foto-ayuda" />
             <p id="perfil-foto-ayuda" class="field-hint">JPG, PNG, or WebP, up to 5 MB. Anyone with the image link can view your photo.</p>
-            <label for="perfil-nombre">Name</label>
-            <input id="perfil-nombre" autocomplete="name" maxlength="121" />
+            <button class="button outline profile-remove-photo" id="perfil-quitar-foto" type="button" hidden>Remove photo</button>
+            <label for="perfil-nombre">First name</label>
+            <input id="perfil-nombre" name="nombre" autocomplete="given-name" maxlength="60" required />
+            <label for="perfil-apellido">Last name</label>
+            <input id="perfil-apellido" name="apellido" autocomplete="family-name" maxlength="60" required />
             <label for="perfil-nacimiento">Date of birth</label>
-            <input id="perfil-nacimiento" type="date" autocomplete="bday" />
+            <input id="perfil-nacimiento" name="nacimiento" type="date" autocomplete="bday" aria-describedby="perfil-nacimiento-ayuda" required />
+            <p id="perfil-nacimiento-ayuda" class="field-hint">Private profile detail.</p>
+            <label for="perfil-departamento">Department</label>
+            <select id="perfil-departamento" name="departamento" required>
+              <option value="">Select a department</option>
+            </select>
             <p id="estado-perfil" class="status" role="status"></p>
             <button class="button primary" type="submit">Save profile</button>
           </form>
+          <section class="account-security" aria-labelledby="security-title">
+            <h3 id="security-title">Security</h3>
+            <div id="correo-pendiente" class="email-pending" hidden>
+              <p id="correo-pendiente-texto" class="field-hint"></p>
+              <button class="button outline" id="comprobar-correo-pendiente" type="button">Check status</button>
+            </div>
+            <details>
+              <summary>Change email</summary>
+              <form id="formulario-cambiar-correo" class="contribution-form">
+                <label for="nuevo-correo">New email address</label>
+                <input id="nuevo-correo" name="correo" type="email" autocomplete="email" required />
+                <button class="button outline" type="submit">Send confirmation</button>
+              </form>
+            </details>
+            <p id="estado-cambiar-correo" class="status" role="status"></p>
+            <details>
+              <summary>Change password</summary>
+              <form id="formulario-cambiar-contrasena" class="contribution-form">
+                <label for="contrasena-actual">Current password</label>
+                <input id="contrasena-actual" name="actual" type="password" autocomplete="current-password" required />
+                <label for="nueva-contrasena">New password</label>
+                <input id="nueva-contrasena" name="nueva" type="password" autocomplete="new-password" aria-describedby="cambiar-contrasena-ayuda" required />
+                <p id="cambiar-contrasena-ayuda" class="field-hint">Use at least 8 characters.</p>
+                <label for="confirmar-contrasena">Confirm new password</label>
+                <input id="confirmar-contrasena" name="confirmar" type="password" autocomplete="new-password" required />
+                <button class="button outline" type="submit">Update password</button>
+                <p id="estado-cambiar-contrasena" class="status" role="status"></p>
+              </form>
+            </details>
+          </section>
           <button type="button" class="button outline" id="cerrar-sesion">Sign out</button>
         </section>
 
@@ -121,9 +176,47 @@
       </div>
     </main>
 
-    <footer class="container site-footer">
-      <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
-      <a class="back-to-top" href="%BASE_URL%#proyecto">About the project</a>
+    <dialog id="editar-reporte-perfil" class="contribution-dialog" aria-labelledby="editar-reporte-perfil-titulo">
+      <div class="dialog-heading">
+        <h2 id="editar-reporte-perfil-titulo">Edit noise report</h2>
+        <form method="dialog"><button class="button outline" type="submit">Close</button></form>
+      </div>
+      <p id="reporte-perfil-lugar" class="status"></p>
+      <form id="formulario-reporte-perfil" class="contribution-form">
+        <label for="reporte-perfil-comentario">Comment</label>
+        <textarea id="reporte-perfil-comentario" name="comentario" rows="3" maxlength="1000"></textarea>
+        <label for="reporte-perfil-decibeles">Noise level (dBA)</label>
+        <input id="reporte-perfil-decibeles" name="decibeles_dba" type="number" min="0" max="200" step="0.01" inputmode="decimal" required />
+        <button class="button primary" type="submit">Save report</button>
+        <p id="estado-reporte-perfil" class="status" role="status"></p>
+      </form>
+    </dialog>
+
+    <button class="back-to-top-float" id="volver-arriba" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+
+    <footer class="site-footer-wrap">
+      <div class="container site-footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+          <p>A community map of quiet places in La Paz and Cochabamba.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer: explore">
+          <h2>Explore</h2>
+          <a href="%BASE_URL%#proyecto">About the project</a>
+          <a href="%BASE_URL%#como-funciona">How it works</a>
+          <a href="%BASE_URL%#explorar">Map of places</a>
+          <a href="%BASE_URL%#preguntas">FAQ</a>
+        </nav>
+        <nav class="footer-links" aria-label="Footer: account">
+          <h2>Account</h2>
+          <a href="%BASE_URL%account/" aria-current="page" data-account-link><span data-account-label>My account</span></a>
+          <a href="%BASE_URL%#explorar">Add a place</a>
+        </nav>
+      </div>
+      <div class="container site-footer">
+        <p class="footer-note">Made with care in Bolivia.</p>
+        <a class="back-to-top" href="#perfil">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
     <template id="plantilla-actividad">
       <li class="activity-card">
@@ -137,6 +230,7 @@
           <p class="activity-card-category" hidden></p>
           <time hidden></time>
           <p class="activity-card-description" hidden></p>
+          <div class="activity-card-actions action-row"></div>
         </div>
       </li>
     </template>

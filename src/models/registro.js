@@ -13,7 +13,7 @@ function nombreValido(valor) {
   return valor.length <= 60 && /\p{L}/u.test(valor) && /^[\p{L}\p{M} .'’-]+$/u.test(valor);
 }
 
-export function erroresRegistro({ nombre, apellido, nacimiento, departamento, correo, contrasena }, hoy = fechaActualBolivia()) {
+export function erroresPerfil({ nombre, apellido, nacimiento, departamento }, hoy = fechaActualBolivia()) {
   const errores = {};
   if (!nombreValido(nombre)) errores.nombre = 'Enter a valid first name using letters.';
   if (!nombreValido(apellido)) errores.apellido = 'Enter a valid last name using letters.';
@@ -23,6 +23,11 @@ export function erroresRegistro({ nombre, apellido, nacimiento, departamento, co
     errores.nacimiento = 'Enter a valid date of birth that is today or earlier.';
   }
   if (!departamentos.includes(departamento)) errores.departamento = 'Select a department in Bolivia.';
+  return errores;
+}
+
+export function erroresRegistro({ correo, contrasena, ...perfil }, hoy = fechaActualBolivia()) {
+  const errores = erroresPerfil(perfil, hoy);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) errores.correo = 'Enter a valid email address.';
   if (contrasena.length < longitudMinimaContrasena || !contrasena.trim()) {
     errores.contrasena = `Enter a password with at least ${longitudMinimaContrasena} characters.`;

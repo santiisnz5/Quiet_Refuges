@@ -5,7 +5,7 @@ import { iniciarExplorador } from './controllers/lugares.js';
 import { crearModeloCuentas } from './models/cuentas.js';
 import { vistaCuentas } from './views/cuentas.js';
 import { vistaLugares } from './views/lugares.js';
-import { iniciarNavegacion } from './views/navegacion.js';
+import { iniciarNavegacion, marcarSesionEnNavegacion } from './views/navegacion.js';
 
 const dialogoCuenta = document.querySelector('#dialogo-cuenta');
 const abrirCuenta = () => { if (!dialogoCuenta.open) dialogoCuenta.showModal(); };
@@ -27,8 +27,17 @@ function iniciar() {
   }
 
   const explorador = iniciarExplorador(cliente, abrirCuenta);
-  iniciarControladorCuentas(crearModeloCuentas(cliente), vistaCuentas, explorador.cambiarSesion);
+  iniciarControladorCuentas(crearModeloCuentas(cliente), vistaCuentas, (usuario) => {
+    marcarSesionEnNavegacion(usuario);
+    explorador.cambiarSesion(usuario);
+  });
 }
 
-iniciarNavegacion();
-iniciar();
+const tipoConfirmacion = new URLSearchParams(window.location.hash.slice(1)).get('type');
+if (tipoConfirmacion === 'recovery' || tipoConfirmacion === 'email_change') {
+  const pagina = tipoConfirmacion === 'recovery' ? 'account/reset/' : 'account/';
+  window.location.replace(`${import.meta.env.BASE_URL}${pagina}${window.location.hash}`);
+} else {
+  iniciarNavegacion();
+  iniciar();
+}

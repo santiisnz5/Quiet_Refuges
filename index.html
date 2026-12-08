@@ -23,9 +23,10 @@
           <a href="#como-funciona">How it works</a>
           <a href="#explorar">Explore</a>
           <a href="#preguntas">FAQ</a>
-          <a class="button outline" href="%BASE_URL%account/">My account</a>
+          <a class="button outline nav-account" href="%BASE_URL%account/" data-account-link><span class="nav-account-dot" aria-hidden="true"></span><span data-account-label>My account</span></a>
         </nav>
       </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
     </header>
 
     <main id="inicio" tabindex="-1">
@@ -179,16 +180,38 @@
       </section>
     </main>
 
-    <footer class="container">
-      <div class="site-footer">
-        <a class="wordmark" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+    <button class="back-to-top-float" id="volver-arriba" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+
+    <footer class="site-footer-wrap">
+      <div class="container site-footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+          <p>A community map of quiet places in La Paz and Cochabamba.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer: explore">
+          <h2>Explore</h2>
+          <a href="#proyecto">About the project</a>
+          <a href="#como-funciona">How it works</a>
+          <a href="#explorar">Map of places</a>
+          <a href="#preguntas">FAQ</a>
+        </nav>
+        <nav class="footer-links" aria-label="Footer: account">
+          <h2>Account</h2>
+          <a href="%BASE_URL%account/" data-account-link><span data-account-label>My account</span></a>
+          <a href="#explorar">Add a place</a>
+        </nav>
+      </div>
+      <div class="container site-footer">
+        <p class="footer-note">Made with care in Bolivia.</p>
         <a class="back-to-top" href="#inicio">Back to top <span aria-hidden="true">↑</span></a>
       </div>
+      <div class="container">
       <details class="photo-credits" hidden>
         <summary>Photo credits</summary>
         <ul id="creditos-fotos"></ul>
         <p>Photos resized and cropped for display.</p>
       </details>
+      </div>
     </footer>
 
     <dialog id="dialogo-cuenta" aria-labelledby="cuenta-titulo">
@@ -217,6 +240,7 @@
         <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required />
         <p class="field-hint" id="registro-contrasena-ayuda" hidden>Use at least 8 characters.</p>
         <button type="submit" class="button primary" id="accion-cuenta">Sign in</button>
+        <a class="forgot-password" href="%BASE_URL%account/reset/">Forgot password?</a>
         <button type="button" class="button outline" id="cambiar-modo">Create account</button>
       </form>
       <form id="formulario-codigo" hidden>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9f4" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administration · Quiet Refuges</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#admin">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+        <button class="button outline menu-toggle" type="button" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden>
+          <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
+        <nav id="main-nav" aria-label="Main navigation">
+          <a href="%BASE_URL%">Home</a>
+          <a href="%BASE_URL%#explorar">Map</a>
+          <a href="%BASE_URL%account/">My account</a>
+          <a href="%BASE_URL%admin/" aria-current="page">Administration</a>
+          <button class="button outline" id="admin-sign-out" type="button">Sign out</button>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
+    </header>
+
+    <main class="container admin-page" id="admin" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="%BASE_URL%">Home</a></li>
+          <li><a href="%BASE_URL%admin/" aria-current="page">Administration</a></li>
+        </ol>
+      </nav>
+      <header class="admin-heading">
+        <p class="eyebrow">Quiet Refuges · Management</p>
+        <h1>Administration</h1>
+        <p id="admin-identity" class="admin-identity"></p>
+      </header>
+      <p id="admin-status" class="status" role="status" aria-live="polite">Checking administrator access…</p>
+
+      <section class="admin-workspace" id="admin-workspace" hidden>
+        <div class="admin-stats" aria-label="Project totals">
+          <article class="admin-stat"><span>Registered users</span><strong id="stat-users">0</strong></article>
+          <article class="admin-stat"><span>Places</span><strong id="stat-places">0</strong></article>
+          <article class="admin-stat"><span>Noise reports</span><strong id="stat-reports">0</strong></article>
+        </div>
+
+        <section class="admin-records" aria-labelledby="records-title">
+          <nav class="admin-tabs" aria-label="Manage records" role="tablist">
+            <button class="admin-tab" type="button" role="tab" id="tab-users" aria-selected="true" aria-controls="records-panel" data-section="users">Users</button>
+            <button class="admin-tab" type="button" role="tab" id="tab-places" aria-selected="false" aria-controls="records-panel" tabindex="-1" data-section="places">Places</button>
+            <button class="admin-tab" type="button" role="tab" id="tab-reports" aria-selected="false" aria-controls="records-panel" tabindex="-1" data-section="reports">Noise reports</button>
+          </nav>
+
+          <section id="records-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-users" tabindex="0">
+            <div class="admin-toolbar">
+              <div>
+                <h2 id="records-title">Users</h2>
+                <p id="records-description">Manage accounts, profile details and access.</p>
+              </div>
+              <div class="admin-toolbar-actions">
+                <label class="admin-search-label" for="admin-search">Search</label>
+                <input id="admin-search" type="search" placeholder="Search records" autocomplete="off" />
+                <button class="button primary" id="admin-create" type="button">Invite user</button>
+              </div>
+            </div>
+
+            <p id="admin-list-status" class="status" role="status"></p>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr id="admin-table-head"></tr></thead>
+                <tbody id="admin-table-body"></tbody>
+              </table>
+            </div>
+            <p id="admin-empty" class="admin-empty" hidden>No matching records.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <button class="back-to-top-float" id="volver-arriba" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+
+    <footer class="site-footer-wrap">
+      <div class="container site-footer">
+        <a class="wordmark" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true"></span>Quiet Refuges</a>
+        <a class="back-to-top" href="#admin">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <dialog id="admin-editor" class="admin-dialog" aria-labelledby="editor-title">
+      <form id="admin-form" method="dialog" novalidate>
+        <div class="admin-dialog-header">
+          <div><p class="eyebrow" id="editor-eyebrow">Quiet Refuges</p><h2 id="editor-title"></h2></div>
+          <button class="admin-dialog-close" id="editor-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="admin-form-fields" id="admin-form-fields"></div>
+        <p id="editor-status" class="status" role="status" aria-live="polite"></p>
+        <div class="admin-dialog-actions">
+          <button class="button outline" id="editor-cancel" type="button">Cancel</button>
+          <button class="button primary" id="editor-save" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

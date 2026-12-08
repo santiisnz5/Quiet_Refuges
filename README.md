@@ -26,7 +26,7 @@ Abre la URL que indique Vite. La página muestra el estado de configuración mie
 ## Conectar un proyecto de Supabase
 
 1. Crea un proyecto desde el [panel de Supabase](https://supabase.com/dashboard).
-2. En **SQL Editor**, ejecuta el contenido de [la migración](supabase/migrations/20261123000000_sprint_1.sql) y luego el de [los datos de ejemplo](supabase/seed.sql), en consultas separadas. Los cuatro lugares y cinco reportes son ficticios.
+2. En **SQL Editor**, ejecuta una vez el [SQL de instalación](supabase/quiet_refuges_supabase.sql) en el proyecto nuevo. El archivo crea el esquema y carga los lugares y reportes públicos incluidos.
 3. En **Connect**, copia la URL del proyecto y la clave pública **Publishable** a `.env.local` en las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Reinicia Vite después de guardar.
 4. En **Authentication → URL Configuration**, configura la URL de Vite como **Site URL** para este entorno de desarrollo. Si usas una **Site URL** distinta, agrega la URL de Vite a **Redirect URLs**. Usa el puerto que indique Vite. Para el registro, el proveedor **Email** debe estar activo.
 
@@ -52,35 +52,18 @@ El código se genera y se verifica en Supabase Auth. El servicio de correo prede
 3. Agrega `VITE_GOOGLE_MAPS_MAP_ID` si tienes un [ID de mapa de JavaScript](https://developers.google.com/maps/documentation/javascript/advanced-markers/start) para tu proyecto o un estilo personalizado. Durante las pruebas se usa `DEMO_MAP_ID` si lo dejas vacío.
 4. Reinicia Vite. Al abrir la sección **Explore**, la app carga Google Maps. Si la clave está vacía o Google Maps falla al iniciar, la sección usa OpenStreetMap.
 
-## Actualizar al Sprint 2
-
-Ejecuta [la migración del Sprint 2](supabase/migrations/20261125000000_sprint_2.sql) una vez en **SQL Editor** del mismo proyecto. Agrega los datos del lugar, habilita un depósito público para las fotos y aplica los permisos de autor. Los lugares y reportes del Sprint 1 se conservan.
+## Explorar y aportar
 
 Con una cuenta activa, abre **Explorar** y pulsa **Añadir lugar**. Selecciona una ubicación en el mapa, guarda la ficha y abre **Ver detalles** desde el marcador. Desde allí puedes registrar una medición en dBA. En tus propios aportes aparecen los botones para editar o eliminar.
 
 Al seleccionar una ubicación, la app consulta la dirección aproximada con [Photon](https://github.com/komoot/photon), que usa datos de [OpenStreetMap](https://www.openstreetmap.org/copyright). Si la consulta no devuelve una dirección, puedes registrar el lugar con las coordenadas seleccionadas.
 
-## Actualizar al Sprint 3
+Los favoritos son privados por cuenta. Cada usuario puede confirmar una vez el reporte de otra persona y retirar su confirmación. Si el autor cambia la medición, la fecha o el comentario, las confirmaciones anteriores dejan de contar.
 
-Ejecuta [la migración del Sprint 3](supabase/migrations/20261203000000_sprint_3.sql) en el **SQL Editor**, después de las dos migraciones anteriores. Agrega favoritos privados por cuenta y confirmaciones comunitarias. Cada cuenta puede confirmar una vez el reporte de otra persona y retirar su propia confirmación. Si el autor modifica la medición, la valoración o la fecha del reporte, las confirmaciones anteriores dejan de contar.
+El formulario de reportes pide el nivel en dBA y admite un comentario opcional de hasta 1000 caracteres. La fecha se registra al guardar.
 
-### Comentarios en los reportes
+## Administrar el proyecto
 
-Ejecuta [la migración de comentarios](supabase/migrations/20261203010000_comentarios_reportes.sql) en el **SQL Editor** para guardar los comentarios. El formulario pide el nivel en dBA y admite un comentario opcional de hasta 1000 caracteres. La fecha se registra al guardar. Con Sprint 3 aplicado, editar el comentario reinicia las confirmaciones comunitarias del reporte.
+La ruta `/admin/` ofrece gestión de usuarios, lugares y reportes. Después de instalar el esquema, despliega `supabase/functions/admin-api/index.ts` como la Edge Function `admin-api` con verificación JWT habilitada y sigue [los pasos para asignar el rol](supabase/admin-setup.md) a un correo registrado y confirmado. La función protege las operaciones privilegiadas en el servidor. La clave `service_role` permanece en Supabase y nunca forma parte de la aplicación web.
 
-### Demostración del MVP con dos cuentas
-
-1. Abre el proyecto con `npm.cmd run dev`. En **Explore**, busca un lugar por nombre o dirección, filtra por categoría y cambia **Sort by** a **Quietest first**.
-2. Inicia sesión con la cuenta A. Añade un lugar desde el mapa y publica un reporte. En la ficha, pulsa **Save place** y activa **Saved places only** en los filtros.
-3. Abre la app en una ventana privada con la cuenta B. Busca el lugar, abre el reporte de A y pulsa **Confirm report**. Comprueba que aparece una confirmación y que la cuenta B tiene su propia lista de favoritos.
-4. Vuelve a la cuenta A y abre el reporte para ver la confirmación. Cambia su medición y comprueba que el contador vuelve a cero. Repite el recorrido en un celular o en la vista móvil del navegador.
-5. Genera la compilación para la entrega con `npm.cmd run build`. Los archivos quedan en `dist/`.
-
-## Comprobar el Sprint 1
-
-1. Abre la página y comprueba que se muestran los cuatro lugares de ejemplo. La biblioteca debe mostrar dos reportes.
-2. Crea una cuenta. Si Supabase requiere confirmación, abre el enlace recibido por correo y vuelve a iniciar sesión.
-3. Recarga la página. Deben seguir visibles los datos y la cuenta activa. Cierra sesión y verifica que la lista siga disponible.
-4. Vuelve a ejecutar el archivo de datos de ejemplo y recarga. Deben seguir apareciendo cuatro lugares, con cinco reportes en total.
-
-`src/models` contiene las consultas y operaciones de cuenta, `src/views` actualiza la interfaz y `src/controllers` coordina las acciones. En la base de datos, `lugares` tiene una relación de uno a muchos con `reportes`. Supabase Auth administra las cuentas y las políticas de acceso permiten leer los datos públicamente y limitan la escritura a los registros propios. Los ejemplos se cargan desde el editor SQL.
+`src/models` contiene las consultas y operaciones de cuenta, `src/views` actualiza la interfaz y `src/controllers` coordina las acciones. En la base de datos, `lugares` tiene una relación de uno a muchos con `reportes`. Supabase Auth administra las cuentas y las políticas de acceso permiten leer los datos públicamente y limitan la escritura a los registros propios.
